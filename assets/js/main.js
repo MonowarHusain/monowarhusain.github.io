@@ -1,27 +1,44 @@
+const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
+
 // --- Theme Management (Light / Dark) ---
 export function initTheme() {
     const themeToggleBtn = document.getElementById('theme-toggle');
     if (!themeToggleBtn) return;
 
-    function updateToggleIcon(theme) {
-        themeToggleBtn.innerText = theme === 'dark' ? '☀' : '☾';
-        themeToggleBtn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    function updateToggleIcon(btn, theme) {
+        btn.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+        const label = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-label', label);
     }
 
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-    updateToggleIcon(currentTheme);
 
     // Remove existing listener to avoid duplicates if re-init
-    const newBtn = themeToggleBtn.cloneNode(true);
-    themeToggleBtn.parentNode.replaceChild(newBtn, themeToggleBtn);
+    const activeBtn = themeToggleBtn.cloneNode(true);
+    themeToggleBtn.parentNode.replaceChild(activeBtn, themeToggleBtn);
+    updateToggleIcon(activeBtn, currentTheme);
 
-    newBtn.addEventListener('click', () => {
+    activeBtn.addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
-        updateToggleIcon(next);
+        updateToggleIcon(activeBtn, next);
     });
+
+    // Respect live OS theme changes when user hasn't set a manual override
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    if (colorSchemeQuery && typeof colorSchemeQuery.addEventListener === 'function') {
+        colorSchemeQuery.addEventListener('change', (e) => {
+            if (!localStorage.getItem('theme')) {
+                const next = e.matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', next);
+                updateToggleIcon(activeBtn, next);
+            }
+        });
+    }
 }
 
 // --- Reading Progress Bar ---
@@ -100,8 +117,12 @@ export function initProjectFilters() {
 
     filterTabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            filterTabs.forEach(t => t.classList.remove('active'));
+            filterTabs.forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
             tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
 
             const filter = tab.getAttribute('data-filter');
 
@@ -142,4 +163,3 @@ export function initExpandToggles() {
         });
     });
 }
-

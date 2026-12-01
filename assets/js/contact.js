@@ -54,12 +54,13 @@ export function initContactForm() {
         }
 
         if (statusDiv) {
+            statusDiv.classList.remove('status-success', 'status-error');
             if (success) {
-                statusDiv.style.color = "#10b981";
+                statusDiv.classList.add('status-success');
                 statusDiv.innerText = "Transmission successful.";
                 form.reset();
             } else {
-                statusDiv.style.color = "#ef4444";
+                statusDiv.classList.add('status-error');
                 statusDiv.innerText = "Transmission failure. Please use direct email.";
             }
         }

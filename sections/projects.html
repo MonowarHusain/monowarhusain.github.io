@@ -2,11 +2,11 @@
 <section id="projects">
     <h2>Selected Projects &amp; Systems</h2>
 
-    <!-- Pill Filter Tabs -->
+    <!-- Segmented Filter Control -->
     <div class="filter-tabs" role="tablist" aria-label="Project Filtering Tabs">
-        <button type="button" class="filter-tab active" data-filter="all">All (7)</button>
-        <button type="button" class="filter-tab" data-filter="pet-projects">Pet &amp; Personal Projects (4)</button>
-        <button type="button" class="filter-tab" data-filter="coursework">Academic Coursework (3)</button>
+        <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+        <button type="button" class="filter-tab" data-filter="pet-projects" role="tab" aria-selected="false">Pet &amp; Personal Projects (4)</button>
+        <button type="button" class="filter-tab" data-filter="coursework" role="tab" aria-selected="false">Academic Coursework (3)</button>
     </div>
 
     <!-- Tier 1: Pet & Personal Projects -->
@@ -19,7 +19,7 @@
                 <div>
                     <div class="card-header">
                         <h4 class="card-title">MonoRx</h4>
-                        <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="card-badge-group">
                             <span class="live-badge"><span class="live-dot"></span> Live</span>
                             <span class="card-meta">2026</span>
                         </div>
@@ -45,7 +45,7 @@
                         <span class="tech-pill">Tailwind CSS</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://rx.mono.bro.bd" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+                        <a href="https://rx.mono.bro.bd" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
                     </div>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                 <div>
                     <div class="card-header">
                         <h4 class="card-title">GoMono</h4>
-                        <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="card-badge-group">
                             <span class="live-badge"><span class="live-dot"></span> Live</span>
                             <span class="card-meta">2026</span>
                         </div>
@@ -81,7 +81,7 @@
                         <span class="tech-pill">Tailwind CSS</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://go.mono.bro.bd/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+                        <a href="https://go.mono.bro.bd/" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                 <div>
                     <div class="card-header">
                         <h4 class="card-title">MonoBond</h4>
-                        <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="card-badge-group">
                             <span class="live-badge"><span class="live-dot"></span> Live</span>
                             <span class="card-meta">2026</span>
                         </div>
@@ -117,7 +117,7 @@
                         <span class="tech-pill">Tailwind CSS</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://bond.mono.bro.bd/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+                        <a href="https://bond.mono.bro.bd/" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
                     </div>
                 </div>
             </div>
@@ -127,7 +127,7 @@
                 <div>
                     <div class="card-header">
                         <h4 class="card-title">CGPACalc.pro</h4>
-                        <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="card-badge-group">
                             <span class="live-badge"><span class="live-dot"></span> Live</span>
                             <span class="card-meta">2024 – Present</span>
                         </div>
@@ -142,9 +142,8 @@
                         <span class="tech-pill">RegEx</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://cgpacalc.pro.bd" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
-                        <span class="action-sep">|</span>
-                        <a href="https://github.com/MonowarHusain/bracu_cgpacalc" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+                        <a href="https://cgpacalc.pro.bd" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
+                        <a href="https://github.com/MonowarHusain/bracu_cgpacalc" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
                     </div>
                 </div>
             </div>
@@ -160,7 +159,7 @@
             <!-- Meal Distribution System -->
             <div class="coursework-row">
                 <div class="coursework-header">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div class="coursework-title-group">
                         <h4 class="coursework-title">Meal Distribution System: Scalable Logistics &amp; Payment Infrastructure</h4>
                         <span class="live-badge"><span class="live-dot"></span> Live</span>
                     </div>
@@ -186,10 +185,9 @@
                         <span class="tech-pill">Tailwind CSS</span>
                         <span class="tech-pill">Node.js</span>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <a href="https://meal-distribution.vercel.app/" target="_blank" rel="noopener noreferrer" class="coursework-link" style="margin-left: 0;">Live Site ↗</a>
-                        <span class="action-sep">|</span>
-                        <a href="https://github.com/MonowarHusain/meal-distribution" target="_blank" rel="noopener noreferrer" class="coursework-link" style="margin-left: 0;">Source Code ↗</a>
+                    <div class="coursework-actions">
+                        <a href="https://meal-distribution.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
+                        <a href="https://github.com/MonowarHusain/meal-distribution" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
                     </div>
                 </div>
             </div>
@@ -197,7 +195,7 @@
             <!-- Medical SOS -->
             <div class="coursework-row">
                 <div class="coursework-header">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div class="coursework-title-group">
                         <h4 class="coursework-title">Medical SOS: Real-Time Emergency Dispatch &amp; Telemedicine System</h4>
                         <span class="live-badge"><span class="live-dot"></span> Live</span>
                     </div>
@@ -224,10 +222,9 @@
                         <span class="tech-pill">Prisma</span>
                         <span class="tech-pill">Tailwind CSS</span>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <a href="https://medical-sos-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="coursework-link" style="margin-left: 0;">Live Site ↗</a>
-                        <span class="action-sep">|</span>
-                        <a href="https://github.com/MonowarHusain/medical-sos" target="_blank" rel="noopener noreferrer" class="coursework-link" style="margin-left: 0;">Source Code ↗</a>
+                    <div class="coursework-actions">
+                        <a href="https://medical-sos-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Site ↗</a>
+                        <a href="https://github.com/MonowarHusain/medical-sos" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
                     </div>
                 </div>
             </div>
@@ -244,7 +241,9 @@
                         <span class="tech-pill">Python</span>
                         <span class="tech-pill">OpenGL</span>
                     </div>
-                    <a href="https://github.com/MonowarHusain/Tank-Battle-3D" target="_blank" rel="noopener noreferrer" class="coursework-link">Source Code ↗</a>
+                    <div class="coursework-actions">
+                        <a href="https://github.com/MonowarHusain/Tank-Battle-3D" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                    </div>
                 </div>
             </div>
 
