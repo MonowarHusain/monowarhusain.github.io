@@ -608,8 +608,29 @@ code {
     color: var(--red);
     background: var(--red-tint);
     border: 1px solid var(--red-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.status-locked svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.platform-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--surface-inset);
+    border: 1px solid var(--border);
     padding: 2px 8px;
     border-radius: 999px;
+    white-space: nowrap;
 }
 
 /* --- Tech Pills --- */
@@ -706,6 +727,49 @@ code {
     flex-direction: column;
     justify-content: space-between;
     text-align: left;
+    min-width: 0;
+}
+
+/* Native Apps Sub-groups & Technical Metadata Strip */
+.app-subgroup + .app-subgroup {
+    margin-top: 28px;
+}
+
+.app-subgroup-header {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.apps-macos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.apps-android-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.app-spec-strip {
+    background: var(--surface-inset);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
 }
 
 .platform-card--flagship {
@@ -1370,6 +1434,12 @@ code {
 
     .nav-links a:not(.essential-link) {
         display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .apps-android-grid {
+        grid-template-columns: 1fr;
     }
 }
 

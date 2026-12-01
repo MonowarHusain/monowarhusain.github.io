@@ -185,6 +185,7 @@ export function initCommandPalette(toggleTheme) {
     const COMMANDS = [
         // Navigation
         { group: 'Navigation', title: 'Jump to Projects & Systems', hint: '#projects', keywords: 'work portfolio apps systems', action: () => scrollToSection('#projects') },
+        { group: 'Navigation', title: 'Jump to Native Apps (macOS & Android)', hint: 'Apps Tier', keywords: 'macos android kotlin cse489 airmail bashacare vangtichai', action: () => jumpToAppsTier('#apps-tier') },
         { group: 'Navigation', title: 'Jump to Education', hint: '#education', keywords: 'bracu university degree coursework', action: () => scrollToSection('#education') },
         { group: 'Navigation', title: 'Jump to Research & Skills', hint: '#skills', keywords: 'domains languages frameworks stack', action: () => scrollToSection('#skills') },
         { group: 'Navigation', title: 'Jump to Leadership & Experience', hint: '#service', keywords: 'buhc microsoft iaac service', action: () => scrollToSection('#service') },
@@ -194,6 +195,12 @@ export function initCommandPalette(toggleTheme) {
         // Quick Actions
         { group: 'Quick Actions', title: 'Copy Email Address', hint: 'monowarhusainomi@gmail.com', keywords: 'clipboard mail contact', action: () => copyEmailToClipboard() },
         { group: 'Quick Actions', title: 'Toggle Light / Dark Theme', hint: 'Appearance', keywords: 'mode dark light theme', action: () => { if (toggleTheme) toggleTheme(); } },
+
+        // Native Apps & Deployments
+        { group: 'Native Apps', title: 'Inspect AirMail Local (macOS)', hint: 'v1.0.0 · Private Build', keywords: 'macos sqlite resend email desktop', action: () => jumpToAppsTier('#card-airmail-local') },
+        { group: 'Native Apps', title: 'Open BashaCare (GitHub)', hint: 'Android · Kotlin ↗', keywords: 'cse489 firebase maintenance apartment', action: () => openExternal('https://github.com/MonowarHusain/BashaCare') },
+        { group: 'Native Apps', title: 'Open VangtiChai (GitHub)', hint: 'Android · Kotlin ↗', keywords: 'cse489 taka denomination media3 exoplayer', action: () => openExternal('https://github.com/MonowarHusain/CSE489Assignment2') },
+        { group: 'Native Apps', title: 'Open BiggerNumberGame (GitHub)', hint: 'Android · Kotlin ↗', keywords: 'cse489 android game', action: () => openExternal('https://github.com/MonowarHusain') },
 
         // Live Deployments & Profiles
         { group: 'Live Deployments & Profiles', title: 'Open MonoRx', hint: 'rx.mono.bro.bd ↗', keywords: 'his hospital flagship medex', action: () => openExternal('https://rx.mono.bro.bd') },
@@ -215,6 +222,17 @@ export function initCommandPalette(toggleTheme) {
     function scrollToSection(selector) {
         const target = document.querySelector(selector);
         if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function jumpToAppsTier(selector) {
+        const appsTab = document.querySelector('.filter-tab[data-filter="apps"]');
+        const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+        const appsTier = document.getElementById('apps-tier');
+        if (appsTier && appsTier.style.display === 'none') {
+            if (appsTab) appsTab.click();
+            else if (allTab) allTab.click();
+        }
+        scrollToSection(selector);
     }
 
     function openExternal(url) {

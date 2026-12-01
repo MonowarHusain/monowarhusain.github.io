@@ -176,9 +176,10 @@
 
             <!-- Segmented Filter Control -->
             <div class="filter-tabs" role="tablist" aria-label="Project Filtering Tabs">
-                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
-                <button type="button" class="filter-tab" data-filter="pet-projects" role="tab" aria-selected="false">Pet &amp; Personal Projects (4)</button>
-                <button type="button" class="filter-tab" data-filter="coursework" role="tab" aria-selected="false">Academic Coursework (3)</button>
+                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (11)</button>
+                <button type="button" class="filter-tab" data-filter="pet-projects" role="tab" aria-selected="false">Web Systems (4)</button>
+                <button type="button" class="filter-tab" data-filter="apps" role="tab" aria-selected="false">Native Apps (4)</button>
+                <button type="button" class="filter-tab" data-filter="coursework" role="tab" aria-selected="false">Coursework (3)</button>
             </div>
 
             <!-- Tier 1: Pet & Personal Projects -->
@@ -342,7 +343,175 @@
                 </div>
             </div>
 
-            <!-- Tier 2: Academic Coursework & Systems -->
+            <!-- Tier 2: Native Apps (macOS & Android) -->
+            <div class="project-tier" id="apps-tier" data-type="apps">
+                <h3 class="tier-title">Native Apps</h3>
+
+                <!-- Sub-Group 1: macOS Applications -->
+                <div class="app-subgroup">
+                    <div class="app-subgroup-header">macOS Applications</div>
+                    <div class="apps-macos-grid">
+
+                        <!-- AirMail Local -->
+                        <article class="platform-card" id="card-airmail-local">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">AirMail Local</h4>
+                                        <span class="platform-badge">macOS · Local-First</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="card-meta">v1.0.0 · 2026</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Local-first retro-styled outbound email client built natively for macOS with Resend API integration, multi-sender identity routing (<code>no-reply@mono.bro.bd</code> &amp; <code>resource@mono.bro.bd</code>), RFC-compliant email threading headers, and a persistent local SQLite sent ledger.</p>
+
+                                <div class="app-spec-strip">Build: macOS (Apple Silicon / Intel) · Storage: Local SQLite · Engine: Resend API</div>
+
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="airmail-details">
+                                    <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
+                                </button>
+                                <div id="airmail-details" class="architecture-drawer">
+                                    <ul>
+                                        <li><strong>Local-First SQLite Sent Ledger:</strong> Persists outbound dispatch logs, recipient metadata, message IDs, and delivery timestamps locally on macOS with zero third-party cloud database dependency.</li>
+                                        <li><strong>Multi-Sender &amp; Threading Engine:</strong> Supports instant sender switching across verified custom domain identities with proper <code>In-Reply-To</code> and <code>References</code> email threading headers.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">macOS</span>
+                                    <span class="tech-pill">SQLite</span>
+                                    <span class="tech-pill">Resend API</span>
+                                    <span class="tech-pill">TypeScript</span>
+                                    <span class="tech-pill">Node.js</span>
+                                </div>
+                                <div class="card-actions">
+                                    <span class="status-locked" title="Private local utility repository">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                        <span>Private Build</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Sub-Group 2: Android Applications (CSE489 Coursework) -->
+                <div class="app-subgroup">
+                    <div class="app-subgroup-header">Android Applications · CSE489 Coursework</div>
+                    <div class="platform-grid apps-android-grid">
+
+                        <!-- BashaCare -->
+                        <article class="platform-card" id="card-bashacare">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">BashaCare</h4>
+                                        <span class="platform-badge">Android · Kotlin</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="card-meta">CSE489 · Fall '26</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Apartment building maintenance management ecosystem pairing a native Kotlin Android application with a Next.js administrative web dashboard and Firebase Authentication/Firestore. Streamlines flat-owner issue reporting, building-manager dispatch, and technician workflow tracking.</p>
+
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="bashacare-details">
+                                    <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
+                                </button>
+                                <div id="bashacare-details" class="architecture-drawer">
+                                    <ul>
+                                        <li><strong>Role-Based Maintenance Workflow:</strong> Enables flat owners to log maintenance tickets with real-time status updates while empowering building managers to triage, assign, and record technician workflow progress directly without requiring a separate technician app.</li>
+                                        <li><strong>Cross-Platform Firebase Sync:</strong> Synchronizes resident complaints, building notices, and resolution logs in real time between the Android client and Next.js management portal via Cloud Firestore.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">Kotlin</span>
+                                    <span class="tech-pill">Android Studio</span>
+                                    <span class="tech-pill">Firebase Auth</span>
+                                    <span class="tech-pill">Firestore</span>
+                                    <span class="tech-pill">Next.js</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="https://github.com/MonowarHusain/BashaCare" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- VangtiChai -->
+                        <article class="platform-card" id="card-vangtichai">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">VangtiChai</h4>
+                                        <span class="platform-badge">Android · Kotlin</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="card-meta">CSE489</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Interactive Bangladeshi Taka denomination and change-breakdown utility engineered in Kotlin for Android. Features adaptive portrait and landscape layouts alongside integrated Media3 ExoPlayer multimedia playback.</p>
+
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="vangtichai-details">
+                                    <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
+                                </button>
+                                <div id="vangtichai-details" class="architecture-drawer">
+                                    <ul>
+                                        <li><strong>Greedy Denomination Breakdown Engine:</strong> Computes exact note counts across BDT denominations (<code>৳1000</code> down to <code>৳1</code>) in real time with state preservation across configuration changes.</li>
+                                        <li><strong>Adaptive Dual-Orientation UI &amp; Media3:</strong> Delivers distinct, ergonomic XML/Compose layouts for portrait and landscape viewports paired with native <code>Media3 ExoPlayer</code> audio/video integration.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">Kotlin</span>
+                                    <span class="tech-pill">Android SDK</span>
+                                    <span class="tech-pill">Media3 ExoPlayer</span>
+                                    <span class="tech-pill">Material Design</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="https://github.com/MonowarHusain/CSE489Assignment2" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- BiggerNumberGame -->
+                        <article class="platform-card" id="card-biggernumber">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">BiggerNumberGame</h4>
+                                        <span class="platform-badge">Android · Kotlin</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="card-meta">CSE489</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Native Android number comparison game built in Kotlin focusing on event-driven UI state management, randomized bound generation, and responsive feedback mechanics.</p>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">Kotlin</span>
+                                    <span class="tech-pill">Android Studio</span>
+                                    <span class="tech-pill">Android SDK</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="https://github.com/MonowarHusain" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 3: Academic Coursework & Systems -->
             <div class="project-tier" data-type="coursework">
                 <h3 class="tier-title">Academic Coursework &amp; Systems</h3>
                 <div class="coursework-list">
