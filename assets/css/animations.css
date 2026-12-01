@@ -10,9 +10,24 @@
     }
 }
 
+@keyframes paletteReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.985) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
 .architecture-drawer.open {
     display: block;
     animation: fadeIn 0.16s ease-out;
+}
+
+.cmdk-overlay:not([hidden]) .cmdk-dialog {
+    animation: paletteReveal 0.14s ease-out;
 }
 
 .toast {
