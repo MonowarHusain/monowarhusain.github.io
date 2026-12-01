@@ -748,28 +748,8 @@ code {
     border-bottom: 1px solid var(--border);
 }
 
-.apps-macos-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-}
-
 .apps-android-grid {
     grid-template-columns: repeat(2, 1fr);
-}
-
-.app-spec-strip {
-    background: var(--surface-inset);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin-bottom: 14px;
-    overflow-wrap: anywhere;
 }
 
 .platform-card--flagship {

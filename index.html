@@ -176,9 +176,9 @@
 
             <!-- Segmented Filter Control -->
             <div class="filter-tabs" role="tablist" aria-label="Project Filtering Tabs">
-                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (11)</button>
+                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (13)</button>
                 <button type="button" class="filter-tab" data-filter="pet-projects" role="tab" aria-selected="false">Web Systems (4)</button>
-                <button type="button" class="filter-tab" data-filter="apps" role="tab" aria-selected="false">Native Apps (4)</button>
+                <button type="button" class="filter-tab" data-filter="apps" role="tab" aria-selected="false">Native Apps (6)</button>
                 <button type="button" class="filter-tab" data-filter="coursework" role="tab" aria-selected="false">Coursework (3)</button>
             </div>
 
@@ -350,50 +350,122 @@
                 <!-- Sub-Group 1: macOS Applications -->
                 <div class="app-subgroup">
                     <div class="app-subgroup-header">macOS Applications</div>
-                    <div class="apps-macos-grid">
+                    <div class="platform-grid">
 
-                        <!-- AirMail Local -->
-                        <article class="platform-card" id="card-airmail-local">
+                        <!-- Clean Keys -->
+                        <article class="platform-card" id="card-clean-keys">
                             <div class="card-top">
                                 <div class="card-header">
                                     <div class="card-title-row">
-                                        <h4 class="card-title">AirMail Local</h4>
-                                        <span class="platform-badge">macOS · Local-First</span>
+                                        <h4 class="card-title">Clean Keys</h4>
+                                        <span class="platform-badge">macOS · Utility</span>
                                     </div>
                                     <div class="card-badge-group">
+                                        <span class="status-indicator"><span class="status-dot"></span>Live</span>
                                         <span class="card-meta">v1.0.0 · 2026</span>
                                     </div>
                                 </div>
-                                <p class="card-desc">Local-first retro-styled outbound email client built natively for macOS with Resend API integration, multi-sender identity routing (<code>no-reply@mono.bro.bd</code> &amp; <code>resource@mono.bro.bd</code>), RFC-compliant email threading headers, and a persistent local SQLite sent ledger.</p>
+                                <p class="card-desc">Native macOS keyboard and input lock utility designed for safe physical hardware cleaning. Temporarily intercepts and blocks accidental keystrokes while keeping trackpad input active so MacBook keyboards can be wiped down without triggering shortcuts or system commands.</p>
 
-                                <div class="app-spec-strip">Build: macOS (Apple Silicon / Intel) · Storage: Local SQLite · Engine: Resend API</div>
-
-                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="airmail-details">
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="cleankeys-details">
                                     <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
                                 </button>
-                                <div id="airmail-details" class="architecture-drawer">
+                                <div id="cleankeys-details" class="architecture-drawer">
                                     <ul>
-                                        <li><strong>Local-First SQLite Sent Ledger:</strong> Persists outbound dispatch logs, recipient metadata, message IDs, and delivery timestamps locally on macOS with zero third-party cloud database dependency.</li>
-                                        <li><strong>Multi-Sender &amp; Threading Engine:</strong> Supports instant sender switching across verified custom domain identities with proper <code>In-Reply-To</code> and <code>References</code> email threading headers.</li>
+                                        <li><strong>System-Level Event Interception:</strong> Captures and suppresses hardware keyboard events cleanly at the macOS input layer while keeping trackpad navigation and an unmistakable red <code>LOCKED</code> menu bar unlock control active.</li>
+                                        <li><strong>Zero-Telemetry Native Footprint:</strong> Built in pure Swift as a universal Apple Silicon &amp; Intel binary with instant launch, minimal memory overhead, and zero background network activity.</li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="card-bottom">
                                 <div class="card-tags">
+                                    <span class="tech-pill">Swift</span>
                                     <span class="tech-pill">macOS</span>
-                                    <span class="tech-pill">SQLite</span>
-                                    <span class="tech-pill">Resend API</span>
-                                    <span class="tech-pill">TypeScript</span>
-                                    <span class="tech-pill">Node.js</span>
+                                    <span class="tech-pill">AppKit</span>
+                                    <span class="tech-pill">GitHub Pages</span>
                                 </div>
                                 <div class="card-actions">
-                                    <span class="status-locked" title="Private local utility repository">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                        </svg>
-                                        <span>Private Build</span>
-                                    </span>
+                                    <a href="https://monowarhusain.github.io/CleanKeys/" target="_blank" rel="noopener noreferrer" class="btn-primary">GitHub Page ↗</a>
+                                    <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Mac Stats -->
+                        <article class="platform-card" id="card-mac-stats">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">Mac Stats</h4>
+                                        <span class="platform-badge">macOS · System Monitor</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="status-indicator"><span class="status-dot"></span>Live</span>
+                                        <span class="card-meta">v1.0.0 · 2026</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Native macOS hardware telemetry and system resource monitor providing real-time visibility into CPU utilization, Apple Silicon GPU activity, honest RAM/swap pressure, battery health, thermal state, and network throughput in a notch-safe menu bar pill (~55 MB footprint).</p>
+
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="macstats-details">
+                                    <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
+                                </button>
+                                <div id="macstats-details" class="architecture-drawer">
+                                    <ul>
+                                        <li><strong>Low-Overhead Kernel &amp; IOKit Sampling:</strong> Polls macOS CPU, <code>IOAccelerator</code> GPU, <code>vm_stat</code> memory compression, thermal pressure, and Bluetooth devices across 9 offline collectors with minimal wakeups.</li>
+                                        <li><strong>Utilitarian Native Interface:</strong> Presents tabular monospace metrics (<code>tabular-nums</code>) alongside a hardened <code>127.0.0.1</code> web dashboard, <code>/api/stats</code> JSON endpoint, and 365-day SQLite WAL peak store.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">Python</span>
+                                    <span class="tech-pill">macOS</span>
+                                    <span class="tech-pill">SQLite</span>
+                                    <span class="tech-pill">GitHub Pages</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="https://monowarhusain.github.io/mac-stats/" target="_blank" rel="noopener noreferrer" class="btn-primary">GitHub Page ↗</a>
+                                    <a href="https://github.com/MonowarHusain/mac-stats" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- AGUI Monitor -->
+                        <article class="platform-card" id="card-agui-monitor">
+                            <div class="card-top">
+                                <div class="card-header">
+                                    <div class="card-title-row">
+                                        <h4 class="card-title">AGUI Monitor</h4>
+                                        <span class="platform-badge">macOS · Developer Tool</span>
+                                    </div>
+                                    <div class="card-badge-group">
+                                        <span class="status-indicator"><span class="status-dot"></span>Live</span>
+                                        <span class="card-meta">2026</span>
+                                    </div>
+                                </div>
+                                <p class="card-desc">Native macOS companion monitor for Antigravity CLI (<code>agy</code>) and IDE agent workflows, tracking active sessions, rolling 5-hour quota resets, token consumption splits, and 1-year usage telemetry in a clean local-first desktop utility.</p>
+
+                                <button type="button" class="expand-toggle" aria-expanded="false" data-target="aguimonitor-details">
+                                    <span>Architecture Highlights</span> <span class="toggle-icon">▾</span>
+                                </button>
+                                <div id="aguimonitor-details" class="architecture-drawer">
+                                    <ul>
+                                        <li><strong>Real-Time Agent &amp; Workspace Telemetry:</strong> Incrementally scans local <code>~/.gemini/**/*.jsonl</code> transcripts and active CLI/IDE processes via stat caching without interrupting ongoing coding queues.</li>
+                                        <li><strong>Native macOS Menu Bar &amp; SQLite Rollup:</strong> Pairs a <code>PyObjC</code> menu bar ticker with a local telemetry dashboard (<code>127.0.0.1:4599</code>) and persistent 365-day SQLite history ledger.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <div class="card-tags">
+                                    <span class="tech-pill">Python</span>
+                                    <span class="tech-pill">PyObjC</span>
+                                    <span class="tech-pill">SQLite</span>
+                                    <span class="tech-pill">macOS</span>
+                                    <span class="tech-pill">GitHub Pages</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="https://monowarhusain.github.io/agy-monitor/" target="_blank" rel="noopener noreferrer" class="btn-primary">GitHub Page ↗</a>
+                                    <a href="https://github.com/MonowarHusain/agy-monitor" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
                                 </div>
                             </div>
                         </article>
@@ -502,7 +574,7 @@
                                     <span class="tech-pill">Android SDK</span>
                                 </div>
                                 <div class="card-actions">
-                                    <a href="https://github.com/MonowarHusain" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
+                                    <a href="https://github.com/MonowarHusain/BiggerNumberGame" target="_blank" rel="noopener noreferrer" class="btn-secondary">Source Code ↗</a>
                                 </div>
                             </div>
                         </article>
