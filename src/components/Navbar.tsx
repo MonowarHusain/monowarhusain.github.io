@@ -70,7 +70,7 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
           WebkitBackdropFilter: 'saturate(180%) blur(20px)',
         }}
       >
-        <div className="mx-auto flex max-w-[1000px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-[1060px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <a
             href="#"
             title={PROFILE.shortName}

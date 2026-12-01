@@ -5,6 +5,7 @@ import {
   ArchitectureHighlight,
   COURSEWORK_PROJECTS,
   MACOS_APPS,
+  NativeAppProject,
   WEB_SYSTEMS,
 } from '../data/portfolio';
 
@@ -84,6 +85,103 @@ function ArchitectureDrawer({
         </div>
       )}
     </>
+  );
+}
+
+function NativeAppCard({
+  app,
+  isOpen,
+  onToggle,
+}: {
+  app: NativeAppProject;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <article
+      id={`card-${app.id}`}
+      className="mac-surface flex h-full min-w-0 flex-col justify-between rounded-xl p-5 text-left"
+    >
+      <div>
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span
+            className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[0.7rem] font-medium"
+            style={{
+              backgroundColor: 'var(--surface-inset)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-muted)',
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {app.platformBadge}
+          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            {app.platform === 'macOS' && <StatusIndicator status={app.status} />}
+            <span
+              className="whitespace-nowrap font-mono text-[0.74rem]"
+              style={{ color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}
+            >
+              {app.meta}
+            </span>
+          </div>
+        </div>
+
+        <h4
+          className="mb-2 text-[1.06rem] font-semibold leading-[1.3] tracking-[-0.02em]"
+          style={{ color: 'var(--text-main)' }}
+        >
+          {app.title}
+        </h4>
+
+        <p className="mb-3.5 text-[0.87rem] leading-[1.58]" style={{ color: 'var(--text-muted)' }}>
+          {app.description}
+        </p>
+
+        {app.highlights && (
+          <ArchitectureDrawer
+            id={`${app.id}-details`}
+            highlights={app.highlights}
+            isOpen={isOpen}
+            onToggle={onToggle}
+          />
+        )}
+      </div>
+
+      <div className="mt-auto pt-2">
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          {app.tags.map((tag) => (
+            <span key={tag} className="tech-pill">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div
+          className="flex flex-wrap items-center gap-2 border-t pt-3"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          {app.githubPageUrl && (
+            <a
+              href={app.githubPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary h-8 flex-1 px-3 text-[0.8rem]"
+            >
+              <span>GitHub Page</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
+          <a
+            href={app.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn-secondary h-8 px-3 text-[0.8rem] ${app.githubPageUrl ? 'flex-1' : ''}`}
+          >
+            <span>Source Code</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -315,94 +413,14 @@ export function ProjectsSection({ activeFilter, onChangeFilter }: ProjectsSectio
               macOS Applications
             </div>
 
-            <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
               {MACOS_APPS.map((app) => (
-                <article
+                <NativeAppCard
                   key={app.id}
-                  id={`card-${app.id}`}
-                  className="mac-surface flex min-w-0 flex-col justify-between rounded-xl p-[22px] text-left"
-                >
-                  <div>
-                    <div className="mb-2.5 flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4
-                          className="text-[1.08rem] font-semibold leading-[1.3] tracking-[-0.02em]"
-                          style={{ color: 'var(--text-main)' }}
-                        >
-                          {app.title}
-                        </h4>
-                        <span
-                          className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[0.72rem] font-medium"
-                          style={{
-                            backgroundColor: 'var(--surface-inset)',
-                            border: '1px solid var(--border)',
-                            color: 'var(--text-muted)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {app.platformBadge}
-                        </span>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2.5">
-                        <StatusIndicator status={app.status} />
-                        <span
-                          className="whitespace-nowrap font-mono text-[0.76rem]"
-                          style={{ color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}
-                        >
-                          {app.meta}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="mb-3.5 text-[0.89rem] leading-[1.58]" style={{ color: 'var(--text-muted)' }}>
-                      {app.description}
-                    </p>
-
-                    {app.highlights && (
-                      <ArchitectureDrawer
-                        id={`${app.id}-details`}
-                        highlights={app.highlights}
-                        isOpen={!!openDrawers[app.id]}
-                        onToggle={() => toggleDrawer(app.id)}
-                      />
-                    )}
-                  </div>
-
-                  <div className="mt-auto pt-2">
-                    <div className="mb-3.5 flex flex-wrap gap-1.5">
-                      {app.tags.map((tag) => (
-                        <span key={tag} className="tech-pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div
-                      className="flex flex-wrap items-center gap-2 border-t pt-3.5"
-                      style={{ borderColor: 'var(--border)' }}
-                    >
-                      {app.githubPageUrl && (
-                        <a
-                          href={app.githubPageUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary h-8 px-3 text-[0.81rem]"
-                        >
-                          <span>GitHub Page</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-                      <a
-                        href={app.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary h-8 px-3 text-[0.81rem]"
-                      >
-                        <span>Source Code</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
+                  app={app}
+                  isOpen={!!openDrawers[app.id]}
+                  onToggle={() => toggleDrawer(app.id)}
+                />
               ))}
             </div>
           </div>
@@ -420,80 +438,14 @@ export function ProjectsSection({ activeFilter, onChangeFilter }: ProjectsSectio
               Android Applications · CSE489 Coursework
             </div>
 
-            <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
               {ANDROID_APPS.map((app) => (
-                <article
+                <NativeAppCard
                   key={app.id}
-                  id={`card-${app.id}`}
-                  className="mac-surface flex min-w-0 flex-col justify-between rounded-xl p-[22px] text-left"
-                >
-                  <div>
-                    <div className="mb-2.5 flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4
-                          className="text-[1.08rem] font-semibold leading-[1.3] tracking-[-0.02em]"
-                          style={{ color: 'var(--text-main)' }}
-                        >
-                          {app.title}
-                        </h4>
-                        <span
-                          className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[0.72rem] font-medium"
-                          style={{
-                            backgroundColor: 'var(--surface-inset)',
-                            border: '1px solid var(--border)',
-                            color: 'var(--text-muted)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {app.platformBadge}
-                        </span>
-                      </div>
-                      <span
-                        className="shrink-0 whitespace-nowrap font-mono text-[0.76rem]"
-                        style={{ color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}
-                      >
-                        {app.meta}
-                      </span>
-                    </div>
-
-                    <p className="mb-3.5 text-[0.89rem] leading-[1.58]" style={{ color: 'var(--text-muted)' }}>
-                      {app.description}
-                    </p>
-
-                    {app.highlights && (
-                      <ArchitectureDrawer
-                        id={`${app.id}-details`}
-                        highlights={app.highlights}
-                        isOpen={!!openDrawers[app.id]}
-                        onToggle={() => toggleDrawer(app.id)}
-                      />
-                    )}
-                  </div>
-
-                  <div className="mt-auto pt-2">
-                    <div className="mb-3.5 flex flex-wrap gap-1.5">
-                      {app.tags.map((tag) => (
-                        <span key={tag} className="tech-pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div
-                      className="flex flex-wrap items-center gap-2 border-t pt-3.5"
-                      style={{ borderColor: 'var(--border)' }}
-                    >
-                      <a
-                        href={app.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary h-8 px-3 text-[0.81rem]"
-                      >
-                        <span>Source Code</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
+                  app={app}
+                  isOpen={!!openDrawers[app.id]}
+                  onToggle={() => toggleDrawer(app.id)}
+                />
               ))}
             </div>
           </div>

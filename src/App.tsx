@@ -89,7 +89,7 @@ export function App() {
         onOpenCommandPalette={() => setIsPaletteOpen(true)}
       />
 
-      <main className="mx-auto max-w-[1000px] px-4 pb-16 pt-9 sm:px-6 sm:pb-24 sm:pt-14">
+      <main className="mx-auto max-w-[1060px] px-4 pb-16 pt-9 sm:px-6 sm:pb-24 sm:pt-14">
         <Hero onNotify={showToast} />
         <ProjectsSection activeFilter={projectFilter} onChangeFilter={setProjectFilter} />
         <EditorialSections />
@@ -97,7 +97,7 @@ export function App() {
       </main>
 
       <footer
-        className="mx-auto flex max-w-[1000px] flex-wrap items-center justify-between gap-3 border-t px-4 pb-12 pt-6 text-[0.82rem] sm:px-6"
+        className="mx-auto flex max-w-[1060px] flex-wrap items-center justify-between gap-3 border-t px-4 pb-12 pt-6 text-[0.82rem] sm:px-6"
         style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
       >
         <span className="font-mono" style={{ fontVariantNumeric: 'tabular-nums' }}>
